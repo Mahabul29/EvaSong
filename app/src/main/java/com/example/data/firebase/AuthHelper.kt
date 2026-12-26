@@ -138,7 +138,9 @@ fun onGoogleSignInClicked(
             }
         } catch (e: GetCredentialCancellationException) {
             Log.w("Auth", "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
+            // Credential Manager also reports config failures as "cancelled", so show the reason.
             onAuthCancelled()
+            onAuthError("Sign-in cancelled: ${e.message}")
         } catch (e: Exception) {
             Log.e("Auth", "Google Sign-In failed", e)
             onAuthError(e.localizedMessage ?: "Sign in failed")
