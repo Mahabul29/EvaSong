@@ -17,8 +17,17 @@ android {
     applicationId = "com.aistudio.evamusic.rkmpzq"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    // GitHub Actions sets VERSION_CODE to the run number, so every build is newer than the last.
+    val buildNumber = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
+    versionCode = buildNumber
+    versionName = "1.0.$buildNumber"
+
+    val repo = System.getenv("GITHUB_REPOSITORY") ?: "Mahabul29/EvaSong"
+    buildConfigField(
+      "String",
+      "UPDATE_URL",
+      "\"https://github.com/$repo/releases/latest/download/version.json\""
+    )
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

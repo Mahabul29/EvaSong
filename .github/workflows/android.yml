@@ -25,6 +25,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      VERSION_CODE: ${{ github.run_number }}
 
     steps:
       - name: Checkout
@@ -118,8 +120,20 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
           cp "$APK" EvaSong.apk
+          python3 - <<'PY'
+          import json, os, subprocess
+          code = int(os.environ["VERSION_CODE"])
+          repo = os.environ["GITHUB_REPOSITORY"]
+          notes = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()
+          json.dump({
+              "versionCode": code,
+              "versionName": f"1.0.{code}",
+              "apkUrl": f"https://github.com/{repo}/releases/latest/download/EvaSong.apk",
+              "notes": notes,
+          }, open("version.json", "w"))
+          PY
           gh release delete latest --cleanup-tag --yes || true
-          gh release create latest EvaSong.apk \
+          gh release create latest EvaSong.apk version.json \
             --title "EvaSong (latest build)" \
             --notes "Auto-built from commit ${GITHUB_SHA::7}. Download EvaSong.apk below." \
             --target "$GITHUB_SHA"

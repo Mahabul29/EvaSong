@@ -135,4 +135,15 @@
     <string name="local_empty">No songs found on this phone.</string>
     <string name="ai_suggestions_title">AI Suggestions for you</string>
     <string name="ai_suggestions_refresh">Refresh AI suggestions</string>
+    <string name="check_update">Check for updates</string>
+    <string name="update_title">Update available</string>
+    <string name="update_body">Version %1$s is ready.</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_install_failed">Could not open the installer.</string>
+    <string name="update_none">You have the latest version</string>
+    <string name="update_check_failed">Could not check for updates</string>
+    <string name="update_download_failed">Download failed. Please try again.</string>
+    <string name="update_allow">Allow \'Install unknown apps\' for EvaSong, come back and tap Update again.</string>
 </resources>

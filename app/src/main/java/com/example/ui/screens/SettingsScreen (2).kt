@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.ManageAccounts
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -111,7 +112,8 @@ fun SettingsScreen(
     profilePhotoPath: String? = null,
     googlePhotoUrl: String? = null,
     onProfilePhotoPicked: (String) -> Unit = {},
-    onRemoveProfilePhoto: () -> Unit = {}
+    onRemoveProfilePhoto: () -> Unit = {},
+    onCheckUpdate: () -> Unit = {}
 ) {
     val photoContext = LocalContext.current
     val photoScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -378,6 +380,14 @@ fun SettingsScreen(
                         subtitle = stringResource(R.string.account_settings_subtitle),
                         onClick = { showAccount = true },
                         modifier = Modifier.testTag("settings_account")
+                    )
+                    SettingsDivider()
+                    SettingsRow(
+                        icon = Icons.Filled.SystemUpdate,
+                        title = stringResource(R.string.check_update),
+                        subtitle = stringResource(R.string.about_version, versionName),
+                        onClick = onCheckUpdate,
+                        modifier = Modifier.testTag("settings_check_update")
                     )
                     SettingsDivider()
                     SettingsRow(
