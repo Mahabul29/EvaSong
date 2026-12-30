@@ -379,7 +379,7 @@ fun MeScreen(
                                 SongListRow(
                                     song = song,
                                     isCurrentlyPlaying = song.id == currentSongId,
-                                    onClick = { onPlaySong(song) },
+                                    onClick = { onPlaySongs(likedSongs, idx, "Liked Songs") },
                                     onMenuClick = { onOpenMenu(song) }
                                 )
                                 // Monetag ad - 3rd liked song ke baad
@@ -497,7 +497,7 @@ fun MeScreen(
                             SongListRow(
                                 song = song,
                                 isCurrentlyPlaying = song.id == currentSongId,
-                                onClick = { onPlaySong(song) },
+                                onClick = { onPlaySongs(historySongs, idx, "Recently Played") },
                                 onMenuClick = { onOpenMenu(song) }
                             )
                         }
