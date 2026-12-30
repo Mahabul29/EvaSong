@@ -28,7 +28,6 @@ import com.example.util.AppUpdater
 import com.example.util.UpdateInfo
 import java.io.File
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -40,7 +39,7 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
     var update by remember { mutableStateOf<UpdateInfo?>(null) }
     var apk by remember { mutableStateOf<File?>(null) }
     var progress by remember { mutableStateOf<Int?>(null) }
-    var job by remember { mutableStateOf<Job?>(null) }
+    var message by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(request) {
         val manual = request > 0
@@ -49,6 +48,7 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
             val found = AppUpdater.check()
             if (found != null) {
                 if (found != update) apk = null
+                message = null
                 update = found
             } else if (manual) {
                 onMessage(context.getString(R.string.update_none))
@@ -62,13 +62,16 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
 
     val info = update ?: return
 
+    // Messages are shown inside the popup: a snackbar would be hidden behind it.
     fun install(file: File) {
         try {
-            if (!AppUpdater.install(context, file)) {
-                onMessage(context.getString(R.string.update_allow))
+            if (AppUpdater.install(context, file)) {
+                update = null
+            } else {
+                message = context.getString(R.string.update_allow)
             }
         } catch (e: Exception) {
-            onMessage(context.getString(R.string.update_download_failed))
+            message = context.getString(R.string.update_install_failed)
         }
     }
 
@@ -83,16 +86,19 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
                 Text(stringResource(R.string.update_body, info.versionName))
                 if (info.notes.isNotBlank()) {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(info.notes)
+                    Text(info.notes.take(400))
                 }
                 progress?.let { percent ->
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text(stringResource(R.string.update_downloading, percent))
                     LinearProgressIndicator(
                         progress = { percent / 100f },
                         modifier = Modifier.fillMaxWidth(),
                         color = EvaOrange
                     )
+                }
+                message?.let {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(it)
                 }
             }
         },
@@ -100,12 +106,13 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
             TextButton(
                 enabled = progress == null,
                 onClick = {
+                    message = null
                     val ready = apk
                     if (ready != null && ready.exists()) {
                         install(ready)
                     } else {
                         progress = 0
-                        job = scope.launch {
+                        scope.launch {
                             try {
                                 val file = AppUpdater.download(context, info) { progress = it }
                                 apk = file
@@ -113,7 +120,7 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {
-                                onMessage(context.getString(R.string.update_download_failed))
+                                message = context.getString(R.string.update_download_failed)
                             } finally {
                                 progress = null
                             }
@@ -123,17 +130,14 @@ fun UpdateChecker(request: Int, onMessage: (String) -> Unit) {
             ) {
                 Text(
                     text = stringResource(
-                        if (apk != null) R.string.update_install else R.string.update_now
+                        if (progress == null) R.string.update_now else R.string.update_downloading
                     ),
                     color = EvaOrange
                 )
             }
         },
         dismissButton = {
-            TextButton(onClick = {
-                job?.cancel()
-                update = null
-            }) {
+            TextButton(enabled = progress == null, onClick = { update = null }) {
                 Text(stringResource(R.string.update_later), color = EvaTextSecondary)
             }
         }

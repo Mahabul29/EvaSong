@@ -140,10 +140,10 @@
     <string name="update_body">वर्शन %1$s तैयार है।</string>
     <string name="update_now">अपडेट करें</string>
     <string name="update_later">बाद में</string>
-    <string name="update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
-    <string name="update_install">इंस्टॉल करें</string>
+    <string name="update_downloading">डाउनलोड हो रहा है…</string>
+    <string name="update_install_failed">इंस्टॉलर नहीं खुल सका।</string>
     <string name="update_none">आपके पास नया वर्शन है</string>
     <string name="update_check_failed">अपडेट जाँच नहीं हो सकी</string>
     <string name="update_download_failed">डाउनलोड विफल। फिर कोशिश करें।</string>
-    <string name="update_allow">EvaSong को ऐप इंस्टॉल करने की अनुमति दें, फिर इंस्टॉल दबाएँ।</string>
+    <string name="update_allow">EvaSong को ऐप इंस्टॉल करने की अनुमति दें, वापस आकर फिर अपडेट दबाएँ।</string>
 </resources>
