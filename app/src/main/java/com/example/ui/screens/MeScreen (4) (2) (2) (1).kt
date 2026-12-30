@@ -137,8 +137,8 @@ fun MeScreen(
 
     val tabs = listOf(
         stringResource(R.string.tab_liked_songs),
-        stringResource(R.string.tab_artist),
         stringResource(R.string.tab_history),
+        stringResource(R.string.tab_artist),
         stringResource(R.string.tab_local)
     )
 
@@ -300,7 +300,7 @@ fun MeScreen(
             }
         }
 
-        // Tabs: Liked | Artist | History | Local
+        // Tabs: Liked | History | Artist | Local
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -412,7 +412,7 @@ fun MeScreen(
                 }
             }
 
-            1 -> {
+            2 -> {
                 // Artist (Followed + Liked songs artists)
                 if (artists.isEmpty()) {
                     MeEmptyState(
@@ -470,7 +470,7 @@ fun MeScreen(
                 }
             }
 
-            2 -> {
+            1 -> {
                 // History
                 if (historySongs.isEmpty()) {
                     MeEmptyState(
