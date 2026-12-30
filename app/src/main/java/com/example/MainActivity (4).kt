@@ -84,6 +84,7 @@ import com.example.ui.components.LyricsBottomSheet
 import com.example.ui.components.MiniPlayer
 import com.example.ui.components.QueueBottomSheet
 import com.example.ui.components.SongMenuBottomSheet
+import com.example.ui.components.UpdateChecker
 import com.example.ui.navigation.EvaRoute
 import com.example.ui.screens.ArtistScreen
 import com.example.ui.screens.AddArtistScreen
@@ -271,6 +272,8 @@ fun EvaMusicApp(
     val commentsState by viewModel.commentsState.collectAsStateWithLifecycle()
 
     var showQueueSheet by remember { mutableStateOf(false) }
+    // 0 = automatic check on launch, above 0 = the user tapped "Check for updates".
+    var updateRequest by remember { mutableStateOf(0) }
     var menuTargetSong by remember { mutableStateOf<Song?>(null) }
 
     fun navigateToTab(route: EvaRoute) {
@@ -492,7 +495,8 @@ fun EvaMusicApp(
                             }
                         }
                     },
-                    versionName = BuildConfig.VERSION_NAME
+                    versionName = BuildConfig.VERSION_NAME,
+                    onCheckUpdate = { updateRequest++ }
                 )
             }
 
@@ -578,6 +582,8 @@ fun EvaMusicApp(
             }
         }
     }
+
+    UpdateChecker(request = updateRequest, onMessage = { viewModel.showMessage(it) })
 
     // Modal Bottom Sheets
     if (showQueueSheet) {
