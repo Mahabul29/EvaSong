@@ -78,7 +78,7 @@ object AppConstants {
     fun languageDiscoveryQueries(languages: Set<String>): List<String> =
         languages.sorted().flatMap { lang -> listOf("$lang romantic songs", "$lang hits", "$lang party songs") }
 
-    const val JIOSAAVN_BASE_URL = "https://cheerful-gianna-jsusuhdgdhd-5711db68.cloud.mistral.run/"
+    const val JIOSAAVN_BASE_URL = "https://jiosaavanapi.netlify.app/"
 
     val EXPLORE_CATEGORIES = listOf(
         "Romantic",
